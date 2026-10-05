@@ -35,7 +35,7 @@ func SortLast[T cmp.Ordered](s []T, k int) {
 }
 
 // SortFirst uses the Heapselect and Heapsort algorithms to sort the first k elements of a slice.
-// It uses O(k + (n-k)·log(k)) time and O(1) space.
+// It uses O(k + n·log(k)) time and O(1) space.
 func SortFirst[T cmp.Ordered](s []T, k int) {
 	// This does a bounds check before making any changes to the slice.
 	_ = s[:k:len(s)]
