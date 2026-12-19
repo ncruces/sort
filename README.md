@@ -27,6 +27,22 @@ and every step contributes to partially sorting the array.
 
 There's also a naïve parallel version.
 
+## Multikey Quicksort
+
+An implementation of Bentley & Sedgewick's Multikey Quicksort
+(three-way radix quicksort) and Quickselect
+for `string` and `[]byte` slices.
+
+It partitions elements three ways at a single byte depth using Dijkstra's Dutch national flag partition,
+advancing equal keys to the next byte (skipping up to 64 bytes of common prefix when all keys match)
+and looping on the largest part to keep stack space at O(log(n)).
+
+To avoid quadratic behavior when a bad pivot is detected,
+it computes the exact median byte using a 257-bucket histogram.
+
+Compared to standard Quicksort, it avoids re-comparing shared prefixes,
+giving O(n·log(n) + D) worst-case time where D is the total distinguishing prefix length.
+
 ## Heapsort
 
 An implementation of Floyd's bottom-up Heapsort (and Heapselect).
